@@ -59,7 +59,7 @@ function Footer(){ return <footer className="footer">
   <div className="container footer-bottom"><span>© {new Date().getFullYear()} MAS Group</span><span>Engineering your steel processing future — one coil at a time.</span></div>
 </footer> }
 
-function Layout(){ const {pathname}=useLocation(); useEffect(()=>window.scrollTo({top:0, behavior:'smooth'}),[pathname]); return <><Header/><main><Routes>
+function Layout(){ const {pathname}=useLocation(); useEffect(()=>{window.scrollTo({top:0, behavior:'smooth'});},[pathname]); return <><Header/><main><Routes>
 <Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/products" element={<ProductsPage/>}/><Route path="/products/:slug" element={<ProductPage/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/clients" element={<Clients/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/>
 </Routes></main><Footer/></> }
 
