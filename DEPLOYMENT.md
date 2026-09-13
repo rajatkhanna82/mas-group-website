@@ -37,15 +37,15 @@ as the output directory even if the dashboard field is left blank.
 
 ## SPA routing
 
-`public/_redirects` contains:
+`wrangler.jsonc` sets `assets.not_found_handling: "single-page-application"`, so any
+request that doesn't match a built file falls back to `index.html`. This is required
+because React Router handles routes such as `/products/cold-rolling-mills` in the
+browser. Without it, a direct hit or a refresh on any non-root URL returns a 404.
 
-```
-/*    /index.html   200
-```
-
-This is required because React Router handles routes such as
-`/products/cold-rolling-mills` in the browser. Without it, a direct hit or a refresh
-on any non-root URL returns a 404.
+(A `public/_redirects` catch-all like `/* /index.html 200` achieves the same thing on
+classic Cloudflare Pages, but Cloudflare's current build pipeline deploys via
+`wrangler deploy`, which flags that exact rule as an infinite-loop risk and rejects
+the deploy — hence `not_found_handling` instead.)
 
 ## Manual deployment
 
