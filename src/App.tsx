@@ -15,37 +15,34 @@ function usePageTitle(title: string, description?: string) {
   }, [title, description]);
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
+function Sidebar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
-  useEffect(() => { setOpen(false); setProductsOpen(false); }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); setProductsOpen(false); }, [location.pathname]);
   return <>
-    <header className="site-header">
-      <div className="container nav-wrap">
-        <Link className="brand" to="/" aria-label="MAS Group home"><img src="/images/00_brand/mas_group_cover_logo.png" alt="MAS Group" /></Link>
-        <nav className="desktop-nav" aria-label="Primary">
-          <NavLink to="/about">About</NavLink>
-          <div className="nav-products">
-            <button onClick={() => setProductsOpen(v => !v)} aria-expanded={productsOpen}>Products <ChevronDown size={15}/></button>
-            {productsOpen && <div className="mega-menu">
-              {products.map(p => <Link key={p.slug} to={`/products/${p.slug}`}>{p.name}</Link>)}
-            </div>}
-          </div>
-          <NavLink to="/capabilities">Capabilities</NavLink>
-          <NavLink to="/clients">Clients</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
-        </nav>
-        <Link className="button button-primary nav-cta" to="/contact">Discuss Your Requirement</Link>
-        <button className="menu-btn" onClick={() => setOpen(v=>!v)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button>
-      </div>
-      {open && <nav className="mobile-nav container">
-        <Link to="/about">About</Link>
-        <Link to="/products">Products</Link>
-        {products.map(p => <Link className="mobile-sub" key={p.slug} to={`/products/${p.slug}`}>{p.name}</Link>)}
-        <Link to="/capabilities">Capabilities</Link><Link to="/clients">Clients</Link><Link to="/contact">Contact</Link>
-      </nav>}
+    <header className="mobile-topbar">
+      <Link className="brand" to="/" aria-label="MAS Group home"><img src="/images/00_brand/mas_group_cover_logo.png" alt="MAS Group" /></Link>
+      <button className="menu-btn" onClick={() => setMobileOpen(v => !v)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
     </header>
+    {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)}/>}
+    <aside className={`sidebar${mobileOpen ? ' sidebar-open' : ''}`}>
+      <Link className="brand sidebar-brand" to="/" aria-label="MAS Group home"><img src="/images/00_brand/mas_group_cover_logo.png" alt="MAS Group" /></Link>
+      <nav className="sidebar-nav" aria-label="Primary">
+        <NavLink to="/about">About</NavLink>
+        <div className="sidebar-products">
+          <button className={location.pathname.startsWith('/products') ? 'active' : ''} onClick={() => setProductsOpen(v => !v)} aria-expanded={productsOpen}>Products <ChevronDown size={15} className={productsOpen ? 'chevron-open' : ''}/></button>
+          {productsOpen && <div className="sidebar-submenu">
+            <Link to="/products">All Products</Link>
+            {products.map(p => <Link key={p.slug} to={`/products/${p.slug}`}>{p.name}</Link>)}
+          </div>}
+        </div>
+        <NavLink to="/capabilities">Capabilities</NavLink>
+        <NavLink to="/clients">Clients</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
+      </nav>
+      <Link className="button button-primary sidebar-cta" to="/contact">Discuss Your Requirement</Link>
+    </aside>
   </>;
 }
 
@@ -59,9 +56,9 @@ function Footer(){ return <footer className="footer">
   <div className="container footer-bottom"><span>© {new Date().getFullYear()} MAS Group</span><span>Engineering your steel processing future — one coil at a time.</span></div>
 </footer> }
 
-function Layout(){ const {pathname}=useLocation(); useEffect(()=>{window.scrollTo({top:0, behavior:'smooth'});},[pathname]); return <><Header/><main><Routes>
+function Layout(){ const {pathname}=useLocation(); useEffect(()=>{window.scrollTo({top:0, behavior:'smooth'});},[pathname]); return <div className="app-shell"><Sidebar/><div className="main-col"><main><Routes>
 <Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/products" element={<ProductsPage/>}/><Route path="/products/:slug" element={<ProductPage/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/clients" element={<Clients/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/>
-</Routes></main><Footer/></> }
+</Routes></main><Footer/></div></div> }
 
 function SectionHead({eyebrow,title,copy}:{eyebrow:string,title:string,copy?:string}){return <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{copy&&<p>{copy}</p>}</div>}
 
