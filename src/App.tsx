@@ -2,18 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Factory, Menu, Phone, Mail, MapPin, X, Wrench, Cog, Gauge, ShieldCheck } from 'lucide-react';
 import { clients, products } from './data';
+import { hasEnquiryForm } from './lib/enquiry/schema';
+import { usePageTitle } from './lib/usePageTitle';
+import EnquiryPage from './pages/EnquiryPage';
 
 const site = {
   phone1: '+91 9711200181', phone2: '+91 7718867181', email: 'info@masgroup.in'
 };
-
-function usePageTitle(title: string, description?: string) {
-  useEffect(() => {
-    document.title = `${title} | MAS Group`;
-    const m = document.querySelector('meta[name="description"]');
-    if (m && description) m.setAttribute('content', description);
-  }, [title, description]);
-}
 
 function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -57,7 +52,7 @@ function Footer(){ return <footer className="footer">
 </footer> }
 
 function Layout(){ const {pathname}=useLocation(); useEffect(()=>{window.scrollTo({top:0, behavior:'smooth'});},[pathname]); return <div className="app-shell"><Sidebar/><div className="main-col"><main><Routes>
-<Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/products" element={<ProductsPage/>}/><Route path="/products/:slug" element={<ProductPage/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/clients" element={<Clients/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/>
+<Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/products" element={<ProductsPage/>}/><Route path="/products/:slug" element={<ProductPage/>}/><Route path="/products/:slug/enquire" element={<EnquiryPage/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/clients" element={<Clients/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/>
 </Routes></main><Footer/></div></div> }
 
 function SectionHead({eyebrow,title,copy}:{eyebrow:string,title:string,copy?:string}){return <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2>{copy&&<p>{copy}</p>}</div>}
@@ -86,7 +81,7 @@ function Info({t,c}:{t:string,c:string}){return <div className="info-card"><div 
 function ProductsPage(){usePageTitle('Rolling Mills & Steel Processing Lines');return <><PageHero eyebrow="Product Range" title="Rolling Mills & Steel Processing Lines" copy="Equipment across the flat steel processing value chain — from pickling and cold rolling through cleaning, coating, levelling, slitting and finishing."/><section className="section section-soft"><div className="container"><div className="product-grid">{products.map(p=><ProductCard key={p.slug} p={p}/>)}</div></div></section><CTA/></>}
 
 function ProductPage(){const {slug}=useParams(); const p=products.find(x=>x.slug===slug); const nav=useNavigate(); usePageTitle(p?.name || 'Products',p?.summary); useEffect(()=>{if(!p) nav('/products',{replace:true})},[p,nav]); if(!p)return null; const related=products.filter(x=>x.slug!==p.slug).slice(0,3); return <>
-<section className="product-hero"><div className="container product-hero-grid"><div><div className="eyebrow">Steel Processing Equipment</div><h1>{p.name}</h1><h2>{p.subtitle}</h2><p>{p.summary}</p><Link className="button button-primary" to="/contact">Discuss Your Requirement <ArrowRight size={18}/></Link></div><div className="machine-stage"><img src={p.hero} alt={`${p.name} engineering render`}/></div></div></section>
+<section className="product-hero"><div className="container product-hero-grid"><div><div className="eyebrow">Steel Processing Equipment</div><h1>{p.name}</h1><h2>{p.subtitle}</h2><p>{p.summary}</p><div className="button-row">{hasEnquiryForm(p.slug) && <Link className="button button-primary" to={`/products/${p.slug}/enquire`}>Enquire for this Line <ArrowRight size={18}/></Link>}<Link className={hasEnquiryForm(p.slug) ? "button button-outline-navy" : "button button-primary"} to="/contact">Discuss Your Requirement</Link></div></div><div className="machine-stage"><img src={p.hero} alt={`${p.name} engineering render`}/></div></div></section>
 <section className="section"><div className="container product-detail-grid"><div><SectionHead eyebrow="Overview" title={`Engineered ${p.name}`}/>{p.longDescription.map((x,i)=><p key={i} className={i===0?'lead':''}>{x}</p>)}</div><div className="highlight-box"><h3>Key Capabilities</h3>{p.highlights.map(x=><div key={x} className="highlight-row"><ShieldCheck size={20}/><span>{x}</span></div>)}</div></div></section>
 <section className="section section-soft"><div className="container"><SectionHead eyebrow="Technical Data" title="Technical Specifications"/><div className="spec-wrap"><table className="spec-table"><thead><tr><th>Parameter</th><th>Specification</th></tr></thead><tbody>{p.specs.map(([a,b])=><tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div><p className="spec-note">Specifications shown are brochure reference values. Final configuration depends on the application and project engineering.</p></div></section>
 {p.gallery.length>0&&<section className="section"><div className="container"><SectionHead eyebrow="Product Images" title="Engineering & Installation Gallery"/><div className="gallery">{p.gallery.map((x,i)=><img key={x} src={x} loading="lazy" alt={`${p.name} ${i+1}`}/>)}</div></div></section>}

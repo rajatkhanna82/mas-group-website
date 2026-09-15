@@ -1,0 +1,2449 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "Normalized web-form reference derived from the uploaded legacy product enquiry PDFs.",
+  "brandingRule": "Do not reproduce Esmech branding/contact/footer. Use MAS Group branding and current website styles.",
+  "recipientEmail": "rajat.khanna@masgroup.in",
+  "sourceHandling": "Fields and labels are source-derived. Where the PDF is inconsistent or ambiguous, the anomaly is explicitly called out rather than silently corrected.",
+  "forms": [
+    {
+      "slug": "cold-rolling-mills",
+      "title": "Cold Rolling Mills / Skin Pass Mills",
+      "source": "Product-Enquiry-Form-CRM_SPM-Line(20260913-063908).pdf",
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Low Carbon Steel",
+                "Medium Carbon Steel",
+                "High Carbon Steel",
+                "Stainless Steel",
+                "Other"
+              ],
+              "allowOther": true
+            }
+          ]
+        },
+        {
+          "title": "Input material data",
+          "fields": [
+            {
+              "id": "inputMaterialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "inputMaterialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "inputMaterialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "inputMaterialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Output material data",
+          "fields": [
+            {
+              "id": "outputMaterialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "outputMaterialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "skinPassElongationRequired",
+              "label": "In case of Skin Pass Mill: Elongation Required",
+              "type": "number",
+              "unit": "%"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Input Material Width (mm)",
+                "Input Material Thickness",
+                "Output Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "automaticFlatnessControl",
+              "label": "Automatic Flatness Control Level",
+              "type": "radio",
+              "options": [
+                "Required",
+                "Not Required"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "push-pull-pickling-lines",
+      "title": "Pickling Line",
+      "source": "Product-Enquiry-Form-Pickling-Line(20260913-063908).pdf",
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Low Carbon Steel",
+                "Medium Carbon Steel",
+                "High Carbon Steel",
+                "Stainless Steel",
+                "Others"
+              ],
+              "allowOther": true
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "inlineEdgeTrimming",
+              "label": "Inline Edge Trimming?",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cut-to-length-lines",
+      "title": "Cut to Length Lines",
+      "source": "Product-Enquiry-Form-Cut-to-Length-Line(20260913-063906).pdf",
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Low Carbon Steel",
+                "Medium Carbon Steel",
+                "High Carbon Steel",
+                "Stainless Steel",
+                "Others"
+              ],
+              "allowOther": true
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "inputFlatness",
+              "label": "Input Flatness",
+              "type": "number",
+              "unit": "I Units"
+            },
+            {
+              "id": "stackWeightRequiredMax",
+              "label": "Stack Weight Required - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "cutLengthMin",
+              "label": "Cut Length - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "cutLengthMax",
+              "label": "Cut Length - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "cuttingAccuracyOnLength",
+              "label": "Cutting Accuracy on Length (+/-)",
+              "type": "number"
+            },
+            {
+              "id": "cuttingAccuracyOnDiagonal",
+              "label": "Cutting Accuracy on Diagonal (+/-)",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "surfaceCriticalityLevel",
+              "label": "Surface Criticality Level",
+              "type": "radio",
+              "options": [
+                "Extremely High (Auto Grade CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Very High (For white goods CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Reasonable (For non-surface critical applications)"
+              ]
+            },
+            {
+              "id": "surfaceCriticalitySide",
+              "label": "Surface Criticality",
+              "type": "radio",
+              "options": [
+                "Both sides of the sheet",
+                "One side of the sheet"
+              ]
+            },
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Cut Length",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "electrolytic-cleaning-lines",
+      "title": "Electrolytic Degreasing Line",
+      "source": "Product-Enquiry-Form-Electrolytic-Cleaning-Line(20260913-063905).pdf",
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Low Carbon Steel",
+                "Medium Carbon Steel",
+                "High Carbon Steel",
+                "Galvanised Steel",
+                "Color Coated Steel",
+                "Stainless Steel",
+                "Others"
+              ],
+              "allowOther": true
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "incomingOilMax",
+              "label": "Incoming Oil on strip (max.)",
+              "type": "number",
+              "unit": "gm / m²"
+            },
+            {
+              "id": "incomingIronFinesMax",
+              "label": "Incoming Iron Fines (max.)",
+              "type": "number",
+              "unit": "gm / m²"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "degreasingLevel",
+              "label": "Degreasing level required",
+              "type": "radio",
+              "options": [
+                "Less than 90% removal of oil and iron fines",
+                "> 95% removal of oil and iron fines"
+              ]
+            },
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required (in full line)",
+              "type": "number"
+            },
+            {
+              "id": "annualProductionWorkingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "processLineSpeed",
+              "label": "Process Line Speed (if part of process line)",
+              "type": "number",
+              "note": "Source form does not provide a reliable speed unit; do not invent one without confirmation."
+            },
+            {
+              "id": "inputTension",
+              "label": "Tension at input (if process line)",
+              "type": "number",
+              "note": "Source labels this as at input to tension levelling section."
+            },
+            {
+              "id": "outputTension",
+              "label": "Tension at output (if process line)",
+              "type": "number",
+              "note": "Source labels this as at output to tension levelling section."
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "continuous-galvanizing-lines",
+      "title": "Galvanizing Line / Metal Coating Line",
+      "source": "Product-Enquiry-Form-Galvanizing-Line.pdf",
+      "sections": [
+        {
+          "title": "General line details",
+          "fields": [
+            {
+              "id": "furnaceType",
+              "label": "Furnace Type",
+              "type": "checkbox",
+              "options": [
+                "Non-Ox with annealing",
+                "Non-Ox heat to coat",
+                "Fully radiant tube type"
+              ]
+            },
+            {
+              "id": "furnaceConfiguration",
+              "label": "Furnace Configuration",
+              "type": "checkbox",
+              "options": [
+                "Fully vertical",
+                "Fully horizontal",
+                "L shape / inverted U entry"
+              ]
+            },
+            {
+              "id": "applications",
+              "label": "Applications",
+              "type": "checkbox",
+              "options": [
+                "Automobile grade",
+                "White goods",
+                "Roofing and general commercial requirements"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Cold rolled carbon steel",
+                "Hot rolled carbon steel"
+              ]
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Fuel details",
+          "fields": [
+            {
+              "id": "fuelType",
+              "label": "Type of Fuel",
+              "type": "text"
+            },
+            {
+              "id": "calorificValue",
+              "label": "Calorific Value",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Coating specifications",
+          "fields": [
+            {
+              "id": "coatingType",
+              "label": "Coating Type",
+              "type": "checkbox",
+              "options": [
+                "Zinc (Galvanized)",
+                "Aluminium - Zinc",
+                "Zinc-Aluminium-Magnesium"
+              ]
+            },
+            {
+              "id": "coatingPostProcess",
+              "label": "Coating Post Process",
+              "type": "checkbox",
+              "options": [
+                "No annealing",
+                "Annealing"
+              ]
+            },
+            {
+              "id": "coatingWeightMin",
+              "label": "Coating Weight - Minimum",
+              "type": "number",
+              "unit": "gm/m²"
+            },
+            {
+              "id": "coatingWeightMax",
+              "label": "Coating Weight - Maximum",
+              "type": "number",
+              "unit": "gm/m²"
+            },
+            {
+              "id": "passivation",
+              "label": "Passivation",
+              "type": "checkbox",
+              "options": [
+                "Chrome based",
+                "Resin based",
+                "Other"
+              ],
+              "allowOther": true
+            },
+            {
+              "id": "passivationCoatPMTMax",
+              "label": "Passivation Coat PMT - Maximum",
+              "type": "number",
+              "unit": "°C"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "colour-coating-lines",
+      "title": "Colour Coating Lines",
+      "source": "Product-Enquiry-Form-Colour-Coating-Lines(20260913-063908).pdf",
+      "sourceAnomalies": [
+        "In the source PDF, the Applications area contains an extra option labelled 'Infra Red (electric)' that duplicates an oven-type label and appears inconsistent. Keep it documented but do not render that option in the production web form unless MAS confirms it is intentional."
+      ],
+      "sections": [
+        {
+          "title": "General line details",
+          "fields": [
+            {
+              "id": "ovenType",
+              "label": "Oven Type",
+              "type": "checkbox",
+              "options": [
+                "Infra Red (electric)",
+                "Infra Red (Gas fired)",
+                "Convection Type"
+              ]
+            },
+            {
+              "id": "application",
+              "label": "Application",
+              "type": "checkbox",
+              "options": [
+                "Automobile Grade",
+                "White Goods",
+                "Roofing and general commercial requirements"
+              ],
+              "sourceExtraOption": "Infra Red (electric)"
+            }
+          ]
+        },
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Cold Rolled Carbon Steel",
+                "Hot Rolled Carbon Steel",
+                "Galvanised Steel",
+                "Color Coated Steel",
+                "Brass / Cu Alloys",
+                "Stainless Steel"
+              ]
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Fuel details",
+          "fields": [
+            {
+              "id": "fuelType",
+              "label": "Type of Fuel",
+              "type": "text"
+            },
+            {
+              "id": "calorificValue",
+              "label": "Calorific Value",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Paint specifications",
+          "fields": [
+            {
+              "id": "primeCoatingThicknessMin",
+              "label": "Prime Coating Thickness - Minimum",
+              "type": "number",
+              "unit": "microns"
+            },
+            {
+              "id": "primeCoatingThicknessMax",
+              "label": "Prime Coating Thickness - Maximum",
+              "type": "number",
+              "unit": "microns"
+            },
+            {
+              "id": "finishCoatingThicknessMin",
+              "label": "Finish Coating Thickness - Minimum",
+              "type": "number",
+              "unit": "microns"
+            },
+            {
+              "id": "finishCoatingThicknessMax",
+              "label": "Finish Coating Thickness - Maximum",
+              "type": "number",
+              "unit": "microns"
+            },
+            {
+              "id": "paintCategory",
+              "label": "Paint Category",
+              "type": "radio",
+              "options": [
+                "Water based",
+                "Solvent based"
+              ]
+            },
+            {
+              "id": "solventBasedSpecify",
+              "label": "Solvent based - specify",
+              "type": "text"
+            },
+            {
+              "id": "solidContent",
+              "label": "Solid content",
+              "type": "number",
+              "unit": "%"
+            },
+            {
+              "id": "paintType",
+              "label": "Paint Type",
+              "type": "checkbox",
+              "options": [
+                "Polyester",
+                "Modified Polyester",
+                "Polyurethane",
+                "Modified Polyurethane",
+                "PVDF",
+                "Modified PVDF"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rewinding-trimming-lines",
+      "title": "Rewinding / Recoiling Lines",
+      "source": "Product-Enquiry-Form-Rewinding-Line.pdf",
+      "sourceAnomalies": [
+        "The source PDF includes the same 'Special unit requirements' options used on the Slitting form (Korflex, Injecta, Tunstile, Shimless Tooling, Spare Slitter Head). Preserve these in the reference but confirm with MAS before exposing all of them on the production Rewinding page."
+      ],
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Cold Rolled Carbon Steel",
+                "Hot Rolled Carbon Steel",
+                "Galvanised Steel",
+                "Colour Coated Steel",
+                "Brass / Cu Alloys",
+                "Stainless Steel",
+                "Aluminium"
+              ]
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "edgeTrimWidthMin",
+              "label": "Edge Trim Width Required - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "edgeTrimWidthMax",
+              "label": "Edge Trim Width Required - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "surfaceCriticalityLevel",
+              "label": "Surface Criticality Level",
+              "type": "radio",
+              "options": [
+                "Extremely High (Auto Grade CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Very High (For white goods CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Reasonable (For non-surface critical applications)"
+              ]
+            },
+            {
+              "id": "surfaceCriticalitySide",
+              "label": "Surface Criticality",
+              "type": "radio",
+              "options": [
+                "Both sides of the sheet",
+                "One side of the sheet"
+              ]
+            },
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        },
+        {
+          "title": "Special unit requirements",
+          "fields": [
+            {
+              "id": "korflexUnit",
+              "label": "Korflex Unit",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "injectaSystem",
+              "label": "Injecta System",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "tunstile",
+              "label": "Tunstile",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "shimlessTooling",
+              "label": "Shimless Tooling",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "spareSlitterHead",
+              "label": "Spare Slitter Head",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "slitting-lines",
+      "title": "Slitting Lines",
+      "source": "Product-Enquiry-Form-Slitting-Line(20260913-063908).pdf",
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Cold Rolled Carbon Steel",
+                "Hot Rolled Carbon Steel",
+                "Galvanised Steel",
+                "Colour Coated Steel",
+                "Brass / Cu Alloys",
+                "Stainless Steel",
+                "Aluminium"
+              ]
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "slitWidthMin",
+              "label": "Slit Width Required - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "slitWidthMax",
+              "label": "Slit Width Required - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "numberOfCutsMax",
+              "label": "Number of Cuts - Maximum",
+              "type": "number",
+              "note": "Source note: No. of cuts = No. of slit mults + 1"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "surfaceCriticalityLevel",
+              "label": "Surface Criticality Level",
+              "type": "radio",
+              "options": [
+                "Extremely High (Auto Grade CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Very High (For white goods CR Steel/Coated Steel/Al/Brass&Cu)",
+                "Reasonable (For non-surface critical applications)"
+              ]
+            },
+            {
+              "id": "surfaceCriticalitySide",
+              "label": "Surface Criticality",
+              "type": "radio",
+              "options": [
+                "Both sides of the sheet",
+                "One side of the sheet"
+              ]
+            },
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        },
+        {
+          "title": "Special unit requirements",
+          "fields": [
+            {
+              "id": "korflexUnit",
+              "label": "Korflex Unit",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "injectaSystem",
+              "label": "Injecta System",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "tunstile",
+              "label": "Tunstile",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "shimlessTooling",
+              "label": "Shimless Tooling",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            },
+            {
+              "id": "spareSlitterHead",
+              "label": "Spare Slitter Head",
+              "type": "radio",
+              "options": [
+                "Yes",
+                "No"
+              ]
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tension-levelling-lines",
+      "title": "Tension Levelling Lines",
+      "source": "Product-Enquiry-Form-Tension-Levelling(20260913-063908).pdf",
+      "sourceAnomalies": [
+        "The source form's Process Line Speed row is followed by wording normally used for annual production ('In / Working hours per year'). The source does not provide a reliable speed unit. Do not invent or display a unit until MAS confirms it."
+      ],
+      "sections": [
+        {
+          "title": "Material to be processed",
+          "fields": [
+            {
+              "id": "materialTypes",
+              "label": "Type of Material",
+              "type": "checkbox",
+              "options": [
+                "Low Carbon Steel",
+                "Medium Carbon Steel",
+                "High Carbon Steel",
+                "Colour Coated Steel",
+                "Galvanised Steel",
+                "Stainless Steel",
+                "Others"
+              ],
+              "allowOther": true
+            },
+            {
+              "id": "materialWidthMin",
+              "label": "Material Width - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialWidthMax",
+              "label": "Material Width - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMin",
+              "label": "Material Thickness - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "materialThicknessMax",
+              "label": "Material Thickness - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "coilWeightMax",
+              "label": "Coil Weight - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "utsMax",
+              "label": "UTS - Maximum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMin",
+              "label": "Yield Strength - Minimum",
+              "type": "number"
+            },
+            {
+              "id": "yieldStrengthMax",
+              "label": "Yield Strength - Maximum",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "title": "Production requirements and working hours",
+          "fields": [
+            {
+              "id": "inputFlatness",
+              "label": "Input Flatness",
+              "type": "number",
+              "unit": "I Units"
+            },
+            {
+              "id": "outputFlatness",
+              "label": "Output Flatness",
+              "type": "number",
+              "unit": "I Units"
+            },
+            {
+              "id": "elongationRequired",
+              "label": "Elongation Required",
+              "type": "number",
+              "unit": "%"
+            },
+            {
+              "id": "lineConfiguration",
+              "label": "Full line or inline levelling section",
+              "type": "radio",
+              "options": [
+                "Full Tension Levelling Line",
+                "Inline Tension Levelling Section on a process line"
+              ]
+            },
+            {
+              "id": "annualProductionRequired",
+              "label": "Annual Production Required (if full line)",
+              "type": "number"
+            },
+            {
+              "id": "workingHoursPerYear",
+              "label": "Working hours per year",
+              "type": "number"
+            },
+            {
+              "id": "processLineSpeed",
+              "label": "Process Line Speed (if part of process line)",
+              "type": "number",
+              "note": "Source does not provide a reliable speed unit."
+            },
+            {
+              "id": "inputTension",
+              "label": "Tension at input (if process line)",
+              "type": "number",
+              "note": "Source: at input to tension levelling section"
+            },
+            {
+              "id": "outputTension",
+              "label": "Tension at output (if process line)",
+              "type": "number",
+              "note": "Source: at output to tension levelling section"
+            },
+            {
+              "id": "productMix",
+              "label": "Estimated Product Mix",
+              "type": "table",
+              "columns": [
+                "Material Width",
+                "Material Thickness",
+                "Coil Weight",
+                "Annual Production"
+              ],
+              "defaultRows": 5
+            }
+          ]
+        },
+        {
+          "title": "Specific requirements",
+          "fields": [
+            {
+              "id": "electricalSupplierPreference",
+              "label": "Electrical Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "hydraulicsSupplierPreference",
+              "label": "Hydraulics Supplier Preference, if any",
+              "type": "text"
+            },
+            {
+              "id": "electricalAutomationLevel",
+              "label": "Electrical Automation Level",
+              "type": "radio",
+              "options": [
+                "Low",
+                "Moderate",
+                "High",
+                "Very High"
+              ]
+            },
+            {
+              "id": "electricalVoltage",
+              "label": "Electrical Voltage",
+              "type": "number",
+              "unit": "Volts"
+            },
+            {
+              "id": "electricalFrequency",
+              "label": "Electrical Frequency",
+              "type": "number",
+              "unit": "Hz"
+            }
+          ]
+        }
+      ],
+      "commonSections": [
+        {
+          "title": "Special requirements / comments",
+          "fields": [
+            {
+              "id": "comments",
+              "label": "Special requirements / comments",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "title": "Contact details",
+          "fields": [
+            {
+              "id": "companyName",
+              "label": "Name of Company",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "contactPersonName",
+              "label": "Contact Person Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "address",
+              "label": "Address",
+              "type": "textarea"
+            },
+            {
+              "id": "country",
+              "label": "Country",
+              "type": "text"
+            },
+            {
+              "id": "officePhone",
+              "label": "Office Phone",
+              "type": "tel"
+            },
+            {
+              "id": "mobilePhone",
+              "label": "Mobile Phone",
+              "type": "tel"
+            },
+            {
+              "id": "email",
+              "label": "Email ID",
+              "type": "email",
+              "required": true
+            }
+          ]
+        },
+        {
+          "title": "Project details",
+          "fields": [
+            {
+              "id": "installationLocation",
+              "label": "Location for Installation of Line",
+              "type": "text"
+            },
+            {
+              "id": "requiredMonth",
+              "label": "Required Installation Month",
+              "type": "text"
+            },
+            {
+              "id": "requiredYear",
+              "label": "Required Installation Year",
+              "type": "number"
+            },
+            {
+              "id": "nearestSeaPort",
+              "label": "Nearest sea port (if project not in India)",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
