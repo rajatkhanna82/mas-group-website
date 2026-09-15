@@ -2,10 +2,13 @@ import { handleEnquiry } from './enquiry';
 
 export interface Env {
   ASSETS: Fetcher;
+  DB: D1Database;
   EMAIL_API_KEY?: string;
   ENQUIRY_TO_EMAIL?: string;
   ENQUIRY_FROM_EMAIL?: string;
   TURNSTILE_SECRET_KEY?: string;
+  SHEETS_WEBHOOK_URL?: string;
+  SHEETS_WEBHOOK_SECRET?: string;
 }
 
 export default {

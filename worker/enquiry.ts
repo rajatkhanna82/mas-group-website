@@ -2,6 +2,8 @@ import { ENQUIRY_PRODUCT_SLUGS, getFormSchema } from '../src/lib/enquiry/schema'
 import { validateAnswers, type Answers, type ProductMixRow } from '../src/lib/enquiry/validation';
 import { buildEmailContent, buildEnquiryPayload } from '../src/lib/enquiry/payload';
 import { sendEmail } from './email/resendAdapter';
+import { logToSheet } from './sheets/sheetsAdapter';
+import { insertEnquiry, markDelivery, payloadToRow } from './db/enquiriesRepo';
 import type { Env } from './index';
 
 type EnquiryRequestBody = {
@@ -77,25 +79,52 @@ export async function handleEnquiry(request: Request, env: Env): Promise<Respons
   }
 
   const payload = buildEnquiryPayload(schema, answers, productMix);
-  const email = buildEmailContent(schema, payload, sourceUrl || '');
+  const resolvedSourceUrl = sourceUrl || '';
 
-  if (!env.EMAIL_API_KEY || !env.ENQUIRY_TO_EMAIL || !env.ENQUIRY_FROM_EMAIL) {
-    console.error('Enquiry email not sent: EMAIL_API_KEY / ENQUIRY_TO_EMAIL / ENQUIRY_FROM_EMAIL not configured.');
-    return jsonResponse({ ok: false, error: 'Enquiry submission is temporarily unavailable. Please email us directly.' }, 500);
+  // D1 is the durable source of truth — a failure here is a real failure.
+  let enquiryId: number;
+  try {
+    enquiryId = await insertEnquiry(env.DB, payloadToRow(payload, resolvedSourceUrl));
+  } catch (err) {
+    console.error('Enquiry DB insert failed', err);
+    return jsonResponse({ ok: false, error: 'Could not save your enquiry right now. Please try again shortly.' }, 502);
   }
 
-  try {
-    await sendEmail({
-      apiKey: env.EMAIL_API_KEY,
-      to: env.ENQUIRY_TO_EMAIL,
-      from: env.ENQUIRY_FROM_EMAIL,
-      subject: email.subject,
-      text: email.text,
-      html: email.html,
-    });
-  } catch (err) {
-    console.error('Enquiry email send failed', err);
-    return jsonResponse({ ok: false, error: 'Could not send your enquiry right now. Please try again shortly.' }, 502);
+  // Sheets and email are best-effort mirrors: log failures but never fail the
+  // request over them, since the enquiry is already safely stored in D1.
+  if (env.SHEETS_WEBHOOK_URL) {
+    try {
+      await logToSheet(env.SHEETS_WEBHOOK_URL, env.SHEETS_WEBHOOK_SECRET || '', {
+        submittedAt: payload.submittedAt,
+        productName: payload.productName,
+        productSlug: payload.productSlug,
+        contact: payload.contact,
+        project: payload.project,
+        answers: payload.answers,
+        productMix: payload.productMix,
+        sourceUrl: resolvedSourceUrl,
+      });
+      await markDelivery(env.DB, enquiryId, { sheetLogged: true });
+    } catch (err) {
+      console.error('Enquiry sheets webhook failed', err);
+    }
+  }
+
+  if (env.EMAIL_API_KEY && env.ENQUIRY_TO_EMAIL && env.ENQUIRY_FROM_EMAIL) {
+    try {
+      const email = buildEmailContent(schema, payload, resolvedSourceUrl);
+      await sendEmail({
+        apiKey: env.EMAIL_API_KEY,
+        to: env.ENQUIRY_TO_EMAIL,
+        from: env.ENQUIRY_FROM_EMAIL,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+      });
+      await markDelivery(env.DB, enquiryId, { emailSent: true });
+    } catch (err) {
+      console.error('Enquiry email send failed', err);
+    }
   }
 
   return jsonResponse({ ok: true });

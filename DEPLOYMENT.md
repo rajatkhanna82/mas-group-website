@@ -73,34 +73,124 @@ npx wrangler dev
 ## Product enquiry API
 
 `POST /api/enquiry` (implemented in `worker/enquiry.ts`) receives the product enquiry
-forms from `/products/:slug/enquire` and emails the submission to
-`rajat.khanna@masgroup.in` via Resend. It validates the product slug and required
+forms from `/products/:slug/enquire`. It validates the product slug and required
 fields server-side, checks a hidden honeypot field, and returns a generic
 success/error response — provider errors are never forwarded to the client.
 
-### Required Cloudflare secrets
+Every valid submission is delivered to up to three places:
 
-Set these under the Worker's **Settings → Variables and Secrets** (as *secrets*, not
-plain variables) before enquiries can actually be emailed:
+1. **Cloudflare D1** (`worker/db/`) — the durable source of truth. A submission is
+   only reported as failed to the user if this write fails. This is where the future
+   internal CRM (planned to live on this same domain) will eventually read from.
+2. **Google Sheets** (via a Apps Script webhook, `worker/sheets/sheetsAdapter.ts`) —
+   best-effort mirror for a human-readable view today, while the CRM doesn't exist
+   yet. A failure here is logged but never fails the request.
+3. **Email** (via Resend, `worker/email/resendAdapter.ts`) — also best-effort. It
+   silently starts working the moment `ENQUIRY_FROM_EMAIL`'s domain is verified with
+   Resend, with no further code changes needed.
 
-| Secret               | Purpose                                              |
-| --------------------- | ----------------------------------------------------- |
-| `EMAIL_API_KEY`       | Resend API key                                        |
-| `ENQUIRY_TO_EMAIL`    | `rajat.khanna@masgroup.in`                             |
-| `ENQUIRY_FROM_EMAIL`  | A sender address on a domain verified with Resend      |
-| `TURNSTILE_SECRET_KEY`| Optional — enables server-side Turnstile verification  |
+The `enquiries` D1 table has `email_sent` / `sheet_logged` flags per row so you can
+see which delivery paths actually succeeded for any given enquiry.
+
+### Cloudflare D1 (already set up)
+
+A D1 database named `mas-group-enquiries` is created and bound as `DB` in
+`wrangler.jsonc`. To inspect it:
+
+```bash
+npx wrangler d1 execute mas-group-enquiries --remote --command "SELECT * FROM enquiries ORDER BY id DESC LIMIT 20"
+```
+
+The schema lives in `worker/db/schema.sql`. If it ever needs to change, edit that file
+and re-run (`CREATE TABLE IF NOT EXISTS` makes it safe to re-apply):
+
+```bash
+npx wrangler d1 execute mas-group-enquiries --remote --file=worker/db/schema.sql
+```
+
+### Google Sheets webhook (interim, until the CRM exists)
+
+1. Create a Google Sheet with this header row (matches the columns the script writes):
+   `Timestamp | Product | Product Slug | Company | Contact Person | Email | Office Phone | Mobile Phone | Country | Address | Installation Location | Required Month | Required Year | Nearest Sea Port | Technical Answers (JSON) | Product Mix (JSON) | Source URL`
+2. In that Sheet: **Extensions → Apps Script**, replace the default code with:
+
+   ```js
+   const SHARED_SECRET = 'PASTE_THE_SHEETS_WEBHOOK_SECRET_HERE';
+
+   function doPost(e) {
+     try {
+       const data = JSON.parse(e.postData.contents);
+       if (data.secret !== SHARED_SECRET) {
+         return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'unauthorized' }))
+           .setMimeType(ContentService.MimeType.JSON);
+       }
+       const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+       sheet.appendRow([
+         new Date(data.submittedAt || new Date().toISOString()),
+         data.productName || '',
+         data.productSlug || '',
+         (data.contact && data.contact.companyName) || '',
+         (data.contact && data.contact.contactPersonName) || '',
+         (data.contact && data.contact.email) || '',
+         (data.contact && data.contact.officePhone) || '',
+         (data.contact && data.contact.mobilePhone) || '',
+         (data.contact && data.contact.country) || '',
+         (data.contact && data.contact.address) || '',
+         (data.project && data.project.installationLocation) || '',
+         (data.project && data.project.requiredMonth) || '',
+         (data.project && data.project.requiredYear) || '',
+         (data.project && data.project.nearestSeaPort) || '',
+         JSON.stringify(data.answers || {}),
+         JSON.stringify(data.productMix || []),
+         data.sourceUrl || ''
+       ]);
+       return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+     } catch (err) {
+       return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+         .setMimeType(ContentService.MimeType.JSON);
+     }
+   }
+   ```
+
+3. **Deploy → New deployment → Web app**. Execute as "Me", access "Anyone". Copy the
+   deployment URL (`https://script.google.com/macros/s/.../exec`).
+4. Set it as a Worker secret:
+   ```bash
+   npx wrangler secret put SHEETS_WEBHOOK_URL
+   ```
+   `SHEETS_WEBHOOK_SECRET` (the value that must match `SHARED_SECRET` in the script
+   above) is already set.
+
+### Required Cloudflare secrets for email (Resend)
+
+Already configured on this Worker (`EMAIL_API_KEY`, `ENQUIRY_TO_EMAIL`,
+`ENQUIRY_FROM_EMAIL`, `SHEETS_WEBHOOK_SECRET`) — listed here for reference and for
+redeploying to a different Cloudflare account:
+
+| Secret                  | Purpose                                             |
+| ------------------------ | ---------------------------------------------------- |
+| `EMAIL_API_KEY`          | Resend API key                                       |
+| `ENQUIRY_TO_EMAIL`       | Recipient address                                    |
+| `ENQUIRY_FROM_EMAIL`     | A sender address on a domain verified with Resend    |
+| `SHEETS_WEBHOOK_URL`     | The Apps Script Web App URL (see above)              |
+| `SHEETS_WEBHOOK_SECRET`  | Shared secret checked by the Apps Script             |
+| `TURNSTILE_SECRET_KEY`   | Optional — enables server-side Turnstile verification|
 
 ```bash
 npx wrangler secret put EMAIL_API_KEY
 npx wrangler secret put ENQUIRY_TO_EMAIL
 npx wrangler secret put ENQUIRY_FROM_EMAIL
+npx wrangler secret put SHEETS_WEBHOOK_URL
 npx wrangler secret put TURNSTILE_SECRET_KEY   # optional
 ```
 
-Until `EMAIL_API_KEY` / `ENQUIRY_TO_EMAIL` / `ENQUIRY_FROM_EMAIL` are all set, the
-endpoint responds with a generic "temporarily unavailable" error instead of sending
-mail — the form UI still works end-to-end, it just can't deliver until these are
-configured.
+**Current status:** `ENQUIRY_FROM_EMAIL` is temporarily set to an address on
+`masgroup.in`, which is not yet verified with Resend (nobody on this project has DNS
+admin access to it yet). Email delivery will silently start working once that
+domain — or a different `ENQUIRY_FROM_EMAIL` domain — is verified in Resend; no code
+or secret changes needed beyond re-running `wrangler secret put ENQUIRY_FROM_EMAIL` if
+the address itself changes. Until then, D1 and the Sheets webhook are the working
+delivery paths.
 
 ### Optional: Cloudflare Turnstile (bot protection)
 
@@ -139,9 +229,11 @@ After the first successful deployment and a check of the `*.pages.dev` URL:
 - [ ] Confirm every route renders on the `*.pages.dev` URL, including deep links
 - [ ] Attach the custom domain and confirm HTTPS
 - [ ] Submit the sitemap in Google Search Console
-- [ ] Set `EMAIL_API_KEY` / `ENQUIRY_TO_EMAIL` / `ENQUIRY_FROM_EMAIL` Worker secrets and
-      send a real test enquiry from each of the 9 product enquiry forms
-- [ ] Verify the Resend sender domain (`ENQUIRY_FROM_EMAIL`) is a domain verified with
-      Resend, not just any address
+- [ ] Send a real test enquiry from each of the 9 product enquiry forms and confirm
+      each row lands in `SELECT * FROM enquiries` on D1
+- [ ] Set up the Google Sheets Apps Script webhook (see "Product enquiry API" above)
+      so submissions are human-visible until the CRM exists
+- [ ] Once `masgroup.in` DNS access is available, verify it (or another domain) with
+      Resend and re-check `ENQUIRY_FROM_EMAIL`
 - [ ] Decide whether to enable Cloudflare Turnstile before launch (see "Product
       enquiry API" above) and provision a KV namespace for rate limiting if needed
